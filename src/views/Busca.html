@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar Necessidades de Sangue</title>
+    <style>
+        /* Estilos básicos para o Immersive */
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; color: #343a40; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background-color: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        h1 { color: #dc3545; text-align: center; margin-bottom: 20px; }
+        .search-bar { display: flex; gap: 10px; margin-bottom: 20px; }
+        .search-bar input, .search-bar button { padding: 10px; border-radius: 8px; }
+        .search-bar input { flex-grow: 1; border: 1px solid #ced4da; }
+        .search-bar button { background-color: #17a2b8; color: white; border: none; cursor: pointer; transition: background-color 0.3s; }
+        .search-bar button:hover { background-color: #138496; }
+        .result-card { background-color: #fff3f3; border: 1px solid #dc3545; padding: 15px; margin-bottom: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .result-card h4 { margin-top: 0; color: #dc3545; }
+        .blood-type { font-weight: 700; font-size: 1.2em; color: #007bff; }
+        .urgency-high { color: #dc3545; font-weight: 700; }
+        .action-link { background-color: #28a745; color: white; padding: 8px 15px; text-decoration: none; border-radius: 8px; transition: background-color 0.3s; }
+        .action-link:hover { background-color: #1e7e34; }
+        nav { text-align: center; margin-top: 20px; }
+        nav a { color: #007bff; text-decoration: none; margin: 0 15px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Necessidades de Sangue em <%= city %></h1>
+        
+        <form action="/search" method="GET" class="search-bar">
+            <input type="text" name="city" placeholder="Mudar Cidade (Ex: João Pessoa)" value="<%= city !== 'Localização' ? city : '' %>" required>
+            <button type="submit">Buscar</button>
+        </form>
+
+        <% if (needs && needs.length > 0) { %>
+            <% needs.forEach(need => { %>
+                <div class="result-card">
+                    <div>
+                        <h4><%= need.hospital %> - <%= need.city %></h4>
+                        <p>Tipo Necessário: <span class="blood-type"><%= need.blood_type %></span></p>
+                        <p>Urgência: <span class="urgency-<%= need.urgency.toLowerCase().replace('á', 'a') %>"><%= need.urgency %></span></p>
+                    </div>
+                    <a href="/details/<%= need.id %>" class="action-link">Ver Detalhes</a>
+                </div>
+            <% }); %>
+        <% } else if (city !== 'Localização') { %>
+            <p style="text-align: center; padding: 30px;">Não encontramos necessidades para <%= city %> no momento. Tente outra cidade ou cadastre-se!</p>
+        <% } else { %>
+            <p style="text-align: center; padding: 30px;">Use a barra de busca acima para encontrar necessidades de sangue perto de você.</p>
+        <% } %>
+
+        <nav>
+            <a href="/">Voltar para o Cadastro</a>
+        </nav>
+    </div>
+</body>
+</html>

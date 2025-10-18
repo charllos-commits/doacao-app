@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Necessidade</title>
+    <style>
+        /* Estilos básicos para o Immersive */
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; color: #343a40; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center; }
+        h1 { color: #dc3545; margin-bottom: 10px; }
+        h2 { color: #007bff; margin-top: 0; }
+        p { margin: 10px 0; font-size: 1.1em; }
+        .blood-type { font-weight: 700; font-size: 1.5em; color: #dc3545; display: block; margin-bottom: 20px; }
+        .urgency-high { color: #dc3545; font-weight: 700; }
+        .urgency-media { color: #ffc107; font-weight: 700; }
+        .urgency-baixa { color: #28a745; font-weight: 700; }
+        .info-box { background-color: #f1f1f1; padding: 20px; border-radius: 8px; margin-bottom: 30px; }
+        .confirm-button { background-color: #28a745; color: white; padding: 15px 30px; border: none; border-radius: 8px; cursor: pointer; font-size: 18px; width: 80%; margin-top: 20px; transition: background-color 0.3s; }
+        .confirm-button:hover { background-color: #1e7e34; }
+        .back-link { display: block; margin-top: 20px; color: #007bff; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Detalhes da Solicitação</h1>
+        
+        <div class="info-box">
+            <h2><%= need.hospital %></h2>
+            <p><strong>Local:</strong> <%= need.city %></p>
+            <p><strong>Tipo Necessário:</strong> <span class="blood-type"><%= need.blood_type %></span></p>
+            <p><strong>Urgência:</strong> <span class="urgency-<%= need.urgency.toLowerCase().replace('á', 'a') %>"><%= need.urgency %></span></p>
+            <p>O <%= need.hospital %> precisa urgentemente de doadores com sangue tipo <%= need.blood_type %>. Sua ajuda é vital.</p>
+        </div>
+
+        <p style="font-size: 1.2em; font-weight: 600;">Você confirma que pode doar para esta necessidade?</p>
+        
+        <!-- Ação Mockada: Em uma aplicação real, isso seria um POST para registrar a intenção de doar -->
+        <button class="confirm-button" onclick="alert('Obrigado! Sua intenção de doação foi registrada e a equipe do hospital entrará em contato.')">
+            Confirmo que Posso Doar
+        </button>
+
+        <a href="/search?city=<%= need.city %>" class="back-link">Voltar para a Busca</a>
+    </div>
+</body>
+</html>

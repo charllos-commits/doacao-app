@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doação de Sangue | Cadastro</title>
+    <style>
+        /* Estilos básicos para o Immersive */
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; color: #343a40; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        h1 { color: #dc3545; text-align: center; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 8px; box-sizing: border-box; }
+        button { background-color: #dc3545; color: white; padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; width: 100%; transition: background-color 0.3s; }
+        button:hover { background-color: #c82333; }
+        .message { padding: 10px; margin-bottom: 20px; border-radius: 8px; text-align: center; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        nav { text-align: center; margin-top: 20px; }
+        nav a { color: #007bff; text-decoration: none; margin: 0 15px; font-weight: 600; }
+        .donor-list { margin-top: 30px; border-top: 1px solid #dee2e6; padding-top: 15px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Seja um Doador</h1>
+
+        <% if (message) { %>
+            <div class="message <%= message.includes('sucesso') ? 'success' : 'error' %>">
+                <%= message %>
+            </div>
+        <% } %>
+
+        <form action="/register" method="POST">
+            <div class="form-group">
+                <label for="name">Nome Completo</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="blood_type">Tipo Sanguíneo</label>
+                <select id="blood_type" name="blood_type" required>
+                    <option value="">Selecione</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="city">Sua Cidade</label>
+                <input type="text" id="city" name="city" required>
+            </div>
+            <button type="submit">Cadastrar e Buscar Necessidades</button>
+        </form>
+        
+        <nav>
+            <a href="/search?city=João Pessoa">Buscar por Necessidades</a>
+        </nav>
+
+        <div class="donor-list">
+            <h3>Doadores Locais Cadastrados (<%= donors.length %>)</h3>
+            <p><small>Lista de doadores simulada localmente.</small></p>
+            <% if (donors.length > 0) { %>
+                <ul>
+                    <% donors.forEach(donor => { %>
+                        <li><%= donor.name %> (<%= donor.blood_type %>) em <%= donor.city %></li>
+                    <% }); %>
+                </ul>
+            <% } else { %>
+                <p style="text-align: center; color: #6c757d;">Nenhum doador cadastrado ainda.</p>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>
